@@ -1,0 +1,18 @@
+{
+  "name": "skarmy-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Headless, key-agnostic Skarmy agent runtime: socket command/event protocol over a unix socket, wrapping the Claude Code engine. P0 deliverable for the Vibe live-agent integration.",
+  "type": "module",
+  "bin": {
+    "skarmy-agent": "./src/cli.ts"
+  },
+  "scripts": {
+    "start:headless": "node src/cli.ts server",
+    "test": "node --test 'test/**/*.test.ts'",
+    "smoke": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=23.6.0"
+  }
+}
