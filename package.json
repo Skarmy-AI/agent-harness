@@ -7,7 +7,8 @@
   "type": "module",
   "main": "src/entrypoints/cli.tsx",
   "bin": {
-    "claude": "src/entrypoints/cli.tsx"
+    "claude": "src/entrypoints/cli.tsx",
+    "skarmy-agent": "skarmy/server/cli.ts"
   },
   "scripts": {
     "build": "bun scripts/build-bundle.ts",
@@ -20,7 +21,14 @@
     "lint": "biome check src/",
     "lint:fix": "biome check --write src/",
     "format": "biome format --write src/",
-    "check": "biome check src/ && tsc --noEmit"
+    "check": "biome check src/ && tsc --noEmit",
+    "skarmy:test": "bun test skarmy/__tests__/",
+    "skarmy:scan": "bun skarmy/scripts/forbidden-brand-scan.ts",
+    "skarmy:fake-harness": "bun skarmy/fake-harness/cli.ts",
+    "skarmy:fixtures": "bun skarmy/fixtures/generate.ts",
+    "skarmy:typecheck": "tsc -p skarmy/tsconfig.json",
+    "start:headless": "bun skarmy/server/cli.ts server",
+    "smoke": "bun skarmy/scripts/smoke.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",

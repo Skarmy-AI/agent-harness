@@ -1,0 +1,139 @@
+{
+  "scenario": "permission",
+  "protocolVersion": "1",
+  "commands": [
+    {
+      "id": "cmd_start",
+      "payload": {
+        "command": "start_session",
+        "sessionId": "sess_fixture",
+        "workspaceDir": "/workspace/project",
+        "sessionDir": "/var/lib/skarmy/session",
+        "modelAlias": "balanced"
+      }
+    },
+    {
+      "id": "cmd_msg",
+      "payload": {
+        "command": "user_message",
+        "text": "do the thing"
+      }
+    },
+    {
+      "id": "cmd_perm",
+      "payload": {
+        "command": "permission_response",
+        "permissionId": "perm_e2",
+        "decision": "allow_once"
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "session_started",
+      "sessionId": "sess_fixture",
+      "sourceEventId": "sess_fixture:session_started",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "capabilities": {
+        "streaming": true,
+        "toolUse": true,
+        "parallelToolUse": true,
+        "structuredOutput": true,
+        "reasoning": "streaming",
+        "promptCaching": "explicit",
+        "images": true,
+        "documents": true,
+        "continuation": false,
+        "contextWindow": 200000,
+        "maxOutputTokens": 8192
+      },
+      "harnessVersion": "1.0.0-fixture",
+      "harnessCommitSha": "fixturesha",
+      "protocolVersion": "1"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e1",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "run_started"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e3",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "permission_requested",
+      "permissionId": "perm_e2",
+      "toolName": "FileWrite",
+      "summary": "FileWrite requested",
+      "risk": "high",
+      "scope": {
+        "path": "a.txt",
+        "content": "hi"
+      }
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e4",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "permission_resolved",
+      "permissionId": "perm_e2",
+      "decision": "allow_once"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e6:started",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "tool_call_started",
+      "toolCallId": "tc_e5",
+      "toolName": "FileWrite"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e6:completed",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "tool_call_completed",
+      "toolCallId": "tc_e5",
+      "toolName": "FileWrite",
+      "input": {
+        "path": "a.txt",
+        "content": "hi"
+      }
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e7",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "tool_result",
+      "toolCallId": "tc_e5",
+      "content": [
+        {
+          "type": "text",
+          "text": "ok"
+        }
+      ]
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e8",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "workspace_changed",
+      "paths": [
+        "a.txt"
+      ]
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e9",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "run_completed"
+    }
+  ]
+}

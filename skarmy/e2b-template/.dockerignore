@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+web
+docs
+**/*.test.ts
+skarmy/fixtures/data
+.DS_Store

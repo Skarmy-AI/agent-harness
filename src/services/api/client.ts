@@ -150,6 +150,22 @@ export async function getAnthropicClient({
       fetch: resolvedFetch,
     }),
   }
+  // Skarmy gateway mode (boundaries.md §2.6): when the sandbox is configured to
+  // reach the model through the trusted Skarmy inference gateway, route ALL model
+  // traffic to SKARMY_MODEL_GATEWAY_URL with a short-lived bearer
+  // SKARMY_MODEL_GATEWAY_TOKEN, and skip every provider-credential path. No
+  // provider API key or cloud credential is ever read in this mode. Streaming and
+  // prompt-caching pass through unchanged (the gateway speaks the same wire shape).
+  if (process.env.SKARMY_MODEL_GATEWAY_URL) {
+    return new Anthropic({
+      ...ARGS,
+      baseURL: process.env.SKARMY_MODEL_GATEWAY_URL,
+      apiKey: null,
+      authToken: process.env.SKARMY_MODEL_GATEWAY_TOKEN,
+      ...(isDebugToStdErr() && { logger: createStderrLogger() }),
+    })
+  }
+
   if (isEnvTruthy(process.env.CLAUDE_CODE_USE_BEDROCK)) {
     const { AnthropicBedrock } = await import('@anthropic-ai/bedrock-sdk')
     // Use region override for small fast model if specified

@@ -1,0 +1,159 @@
+{
+  "scenario": "checkpoint-resume",
+  "protocolVersion": "1",
+  "commands": [
+    {
+      "id": "cmd_start",
+      "payload": {
+        "command": "start_session",
+        "sessionId": "sess_fixture",
+        "workspaceDir": "/workspace/project",
+        "sessionDir": "/var/lib/skarmy/session",
+        "modelAlias": "balanced"
+      }
+    },
+    {
+      "id": "cmd_msg",
+      "payload": {
+        "command": "user_message",
+        "text": "do the thing"
+      }
+    },
+    {
+      "id": "cmd_ckpt",
+      "payload": {
+        "command": "checkpoint"
+      }
+    },
+    {
+      "id": "cmd_resume",
+      "payload": {
+        "command": "resume_session",
+        "sessionId": "sess_fixture",
+        "lastEventSeq": 9
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "session_started",
+      "sessionId": "sess_fixture",
+      "sourceEventId": "sess_fixture:session_started",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "capabilities": {
+        "streaming": true,
+        "toolUse": true,
+        "parallelToolUse": true,
+        "structuredOutput": true,
+        "reasoning": "streaming",
+        "promptCaching": "explicit",
+        "images": true,
+        "documents": true,
+        "continuation": false,
+        "contextWindow": 200000,
+        "maxOutputTokens": 8192
+      },
+      "harnessVersion": "1.0.0-fixture",
+      "harnessCommitSha": "fixturesha",
+      "protocolVersion": "1"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e1",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "run_started"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e2",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "assistant_message_started",
+      "messageId": "msg_run_1"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e3",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "assistant_text_delta",
+      "messageId": "msg_run_1",
+      "deltaIndex": 0,
+      "utf8ByteOffset": 0,
+      "text": "Done; ch"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e4",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "assistant_text_delta",
+      "messageId": "msg_run_1",
+      "deltaIndex": 1,
+      "utf8ByteOffset": 8,
+      "text": "eckpoint"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e5",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "assistant_text_delta",
+      "messageId": "msg_run_1",
+      "deltaIndex": 2,
+      "utf8ByteOffset": 16,
+      "text": "ing."
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e6",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "assistant_message_completed",
+      "messageId": "msg_run_1",
+      "text": "Done; checkpointing."
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e7",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "type": "checkpoint_created",
+      "checkpointId": "ckpt_0_deadbeef",
+      "metadata": {
+        "sessionId": "sess_fixture",
+        "harnessVersion": "fake-1",
+        "harnessCommitSha": "fakesha",
+        "checkpointVersion": 1,
+        "lastEventSeq": 0,
+        "workspaceCommitSha": "commitsha",
+        "createdAt": "1970-01-01T00:00:00.000Z",
+        "checksum": "deadbeef"
+      }
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e8",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "runId": "run_1",
+      "type": "run_completed"
+    },
+    {
+      "sessionId": "sess_fixture",
+      "sourceEventId": "e9",
+      "createdAt": "1970-01-01T00:00:00.000Z",
+      "type": "checkpoint_created",
+      "checkpointId": "ckpt_0_deadbeef",
+      "metadata": {
+        "sessionId": "sess_fixture",
+        "harnessVersion": "fake-1",
+        "harnessCommitSha": "fakesha",
+        "checkpointVersion": 1,
+        "lastEventSeq": 0,
+        "workspaceCommitSha": "commitsha",
+        "createdAt": "1970-01-01T00:00:00.000Z",
+        "checksum": "deadbeef"
+      }
+    }
+  ]
+}
